@@ -2,7 +2,7 @@ package Assignment5_Classes;
 
 import java.util.ArrayList;
 
-public class Assignment5_Classes {
+public class Assignment5a_Classes {
     public static void main (String[] args) {
         Student dominic = new Student("Dominic", 16);
         ArrayList<Integer> newMarks = new ArrayList<>();
