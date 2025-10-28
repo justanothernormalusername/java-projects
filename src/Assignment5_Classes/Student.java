@@ -34,14 +34,23 @@ public class Student {
         name = newName;
     }
 
-    public float calcGPA() {
-        float sum;
+    public double calcGPA() {
+        double sum = 0;
         for (int percentage : marks) {
-            switch
+            if (percentage >= 86) {
+                sum += 4;
+            } else if (percentage >= 73) {
+                sum += 3;
+            } else if (percentage >= 60) {
+                sum += 2;
+            } else {
+                sum += 1;
+            }
         }
+        return sum/marks.size();
     }
 
-    public float getGPA() {
+    public double getGPA() {
         return calcGPA();
     }
 }
