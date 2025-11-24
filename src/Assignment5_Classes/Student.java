@@ -13,11 +13,19 @@ public class Student {
     float grade;
     ArrayList<Integer> marks = new ArrayList<>();
 
+    // Initialize numberOfStudents as a class variable
+    static int numberOfStudents = 0;
+    int studentID;
+
     // A constructor which takes name, age and grade only as parameters
     Student(String name, int age, float grade) {
         this.name = name;
         this.age = age;
         this.grade = grade;
+
+        // Save ID in an instance variable and increment numberOfStudents
+        studentID = 10000 + numberOfStudents;
+        numberOfStudents++;
     }
 
     // Student can be initialized with name and age only, grade is set to 8
@@ -25,6 +33,9 @@ public class Student {
         this.name = name;
         this.age = age;
         grade = 8;
+
+        studentID = 10000 + numberOfStudents;
+        numberOfStudents++;
     }
 
     // Takes an ArrayList of newMarks as a parameter and adds them to the Student's marks
@@ -62,5 +73,10 @@ public class Student {
     // Calls another method calcGPA to do the GPA calculation and the returns the result
     public double getGPA() {
         return calcGPA();
+    }
+
+    // Returns the current number of students
+    public static int getNumberOfStudents() {
+        return Student.numberOfStudents;
     }
 }
