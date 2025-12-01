@@ -10,7 +10,7 @@ public class FleetwoodStudent extends Student{
         super(name, age, grade);
     }
 
-    public static String toString(Student student) {
+    public static String toString(FleetwoodStudent student) {
         return String.format("A Fleetwood Park student named %s who is %d years old and in grade %d", student.name, student.age, student.grade);
     }
 }
