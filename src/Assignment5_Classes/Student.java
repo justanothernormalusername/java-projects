@@ -10,7 +10,7 @@ public class Student {
 
     String name;
     int age;
-    float grade;
+    int grade;
     ArrayList<Integer> marks = new ArrayList<>();
 
     // Initialize numberOfStudents as a class variable
@@ -18,7 +18,7 @@ public class Student {
     int studentID;
 
     // A constructor which takes name, age and grade only as parameters
-    Student(String name, int age, float grade) {
+    Student(String name, int age, int grade) {
         this.name = name;
         this.age = age;
         this.grade = grade;
@@ -54,7 +54,7 @@ public class Student {
     }
 
     // Assigns a 4.0 to A's, 3.0 to B's, 2.0 to C's and 1.0 to C-'s, then averaging the GPA before returning
-    public double calcGPA() {
+    private double calcGPA() {
         double sum = 0;
         for (int percentage : marks) {
             if (percentage >= 86) {
@@ -78,5 +78,10 @@ public class Student {
     // Returns the current number of students
     public static int getNumberOfStudents() {
         return Student.numberOfStudents;
+    }
+
+    // Returns a sentence describing the student
+    public static String toString(Student student) {
+        return String.format("A student named %s who is %d years old and in grade %d", student.name, student.age, student.grade);
     }
 }

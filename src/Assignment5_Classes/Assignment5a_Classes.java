@@ -13,5 +13,11 @@ public class Assignment5a_Classes {
         newMarks.add(42);
         dominic.addMarks(newMarks);
         System.out.println(dominic.getGPA());
+
+        Student student1 = new Student("Jane Doe", 14, 9);
+        FleetwoodStudent student2 = new FleetwoodStudent("John Doe", 14, 9);
+
+        System.out.println(Student.toString(student1));
+        System.out.println(FleetwoodStudent.toString(student2));
     }
 }
