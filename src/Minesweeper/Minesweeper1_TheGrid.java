@@ -1,4 +1,4 @@
-// Marcus Deng
+package Minesweeper;// Marcus Deng
 // Creates a 2D matrix with mines (-1) and updated values (ints)
 
 import java.util.ArrayList;

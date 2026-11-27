@@ -22,7 +22,7 @@ public class Assignment1_ParallelArrays {
         // Iterate through each employee, printing their information
         for (int i = 0; i < hourlyWage.length; i++) {
             System.out.println("Employee #" + employeeNum[i] +
-                    " worked " + hoursWorked[i] + " this week at $" + df.format(hourlyWage[i]) +
+                    " worked " + hoursWorked[i] + " hours this week at $" + df.format(hourlyWage[i]) +
                     " per hour and earned $" + df.format(calculatePay(hoursWorked[i], hourlyWage[i]))
             );
         }
