@@ -1,13 +1,14 @@
-package LightsOut;
+package Sudoku;
 
-import java.awt.*;
+import LightsOut.LightsOut;
+
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
-public class MouseHandler implements MouseListener {
-    LightsOut game;
+public class SudokuMouseHandler implements MouseListener {
+    SudokuGame game;
 
-    public MouseHandler (LightsOut game) {
+    public SudokuMouseHandler(SudokuGame game) {
         this.game = game;
     }
 
@@ -18,8 +19,7 @@ public class MouseHandler implements MouseListener {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        LOButton o = (LOButton) e.getSource();
-        o.toggleSelect();
+
     }
 
     @Override

@@ -9,7 +9,7 @@ public class LightsOut {
     public boolean buttonSelected;
     LOButton[][] buttonArray = new LOButton[GRID_SIZE][GRID_SIZE];
     public LightsOut() {
-        JFrame frame = new JFrame("Sudoku Puzzle");
+        JFrame frame = new JFrame("Lights Out Puzzle");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
 
@@ -18,7 +18,7 @@ public class LightsOut {
         for (int r = 0; r < GRID_SIZE; r++) {
             for (int c = 0; c < GRID_SIZE; c++) {
                 LOButton button = new LOButton();
-                button.addMouseListener(new MouseHandler(this));
+                button.addMouseListener(new LOMouseHandler(this));
                 buttonPanel.add(button);
                 buttonArray[r][c] = button;
             }
