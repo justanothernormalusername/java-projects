@@ -14,7 +14,7 @@ public class SudokuMouseHandler implements MouseListener {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-
+        SudokuTile o = (SudokuTile) e.getSource();
     }
 
     @Override

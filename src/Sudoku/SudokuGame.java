@@ -47,11 +47,12 @@ public class SudokuGame {
                 JPanel buttonPanel = new JPanel(gl);
                 for (int tr = 0; tr < GRID_SIZE / 3; tr++) {
                     for (int tc = 0; tc < GRID_SIZE / 3; tc++) {
-                        SudokuTile tile = new SudokuTile();
-                        tile.addMouseListener(new SudokuMouseHandler(this));
-                        buttonPanel.add(tile);
                         int row = r * GRID_SIZE / 3 + tr;
                         int col = c * GRID_SIZE / 3 + tc;
+                        SudokuTile tile = new SudokuTile(sudokuSolution[row][col], sudokuShow[row][col]);
+
+                        tile.addMouseListener(new SudokuMouseHandler(this));
+                        buttonPanel.add(tile);
                         tileArray[row][col] = tile;
                     }
                 }
