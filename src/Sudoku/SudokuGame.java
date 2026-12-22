@@ -31,6 +31,11 @@ public class SudokuGame {
     // A 2d array of JButtons for each square
     public static final int GRID_SIZE = sudokuSolution.length;
     public static JButton[][] tileArray = new JButton[GRID_SIZE][GRID_SIZE];
+    private int selectedNum;
+
+    public int getSelectedNum() {
+        return selectedNum;
+    }
 
     public SudokuGame() {
         JFrame frame = new JFrame("Sudoku Puzzle");

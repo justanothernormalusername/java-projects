@@ -5,6 +5,7 @@ import java.awt.*;
 
 public class SudokuTile extends JButton {
     private final int num;
+    public int visibleNum;
     public boolean numVisible;
 
     public SudokuTile(int num, boolean numVisible) {
@@ -16,6 +17,11 @@ public class SudokuTile extends JButton {
         if (numVisible) {
             this.setText(String.valueOf(num));
         }
+    }
+
+    public void setDisplayNum(int num) {
+        visibleNum = num;
+        this.setText(String.valueOf(num));
     }
 
     @Override
