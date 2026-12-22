@@ -2,6 +2,7 @@ package Sudoku;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Arrays;
 
 public class SudokuGame {
     public static final int[][] sudokuSolution = {
@@ -39,17 +40,26 @@ public class SudokuGame {
         // Prints formatted solution
         printInit();
 
-        GridLayout gl = new GridLayout(GRID_SIZE, GRID_SIZE, 5, 5);
-        JPanel buttonPanel = new JPanel(gl);
+        GridLayout gl = new GridLayout(GRID_SIZE / 3, GRID_SIZE / 3, 5, 5);
+        JPanel panelPanel = new JPanel(gl);
         for (int r = 0; r < GRID_SIZE / 3; r++) {
             for (int c = 0; c < GRID_SIZE / 3; c++) {
-                SudokuTile tile = new SudokuTile();
-                tile.addMouseListener(new SudokuMouseHandler(this));
-                buttonPanel.add(tile);
-                tileArray[r][c] = tile;
+                JPanel buttonPanel = new JPanel(gl);
+                for (int tr = 0; tr < GRID_SIZE / 3; tr++) {
+                    for (int tc = 0; tc < GRID_SIZE / 3; tc++) {
+                        SudokuTile tile = new SudokuTile();
+                        tile.addMouseListener(new SudokuMouseHandler(this));
+                        buttonPanel.add(tile);
+                        int row = r * GRID_SIZE / 3 + tr;
+                        int col = c * GRID_SIZE / 3 + tc;
+                        tileArray[row][col] = tile;
+                    }
+                }
+                buttonPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+                panelPanel.add(buttonPanel);
             }
         }
-        frame.add(buttonPanel);
+        frame.add(panelPanel);
 
         // Fit frame to contents
         frame.pack();

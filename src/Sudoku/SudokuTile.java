@@ -8,4 +8,9 @@ public class SudokuTile extends JButton {
         this.setBackground(Color.cyan);
         this.setPreferredSize(new Dimension(50, 50));
     }
+
+    @Override
+    public String toString() {
+        return "[Tile]";
+    }
 }
