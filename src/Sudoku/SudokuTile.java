@@ -8,6 +8,10 @@ public class SudokuTile extends JButton {
     public int visibleNum;
     public boolean numVisible;
 
+    public int getVisibleNum() {
+        return visibleNum;
+    }
+
     public SudokuTile(int num, boolean numVisible) {
         this.num = num;
         this.numVisible = numVisible;
@@ -15,6 +19,7 @@ public class SudokuTile extends JButton {
         this.setBackground(Color.cyan);
         this.setPreferredSize(new Dimension(50, 50));
         if (numVisible) {
+            visibleNum = num;
             this.setText(String.valueOf(num));
         }
     }
@@ -22,6 +27,8 @@ public class SudokuTile extends JButton {
     public void setDisplayNum(int num) {
         visibleNum = num;
         this.setText(String.valueOf(num));
+
+        SudokuGame.winCheck();
     }
 
     @Override

@@ -14,13 +14,15 @@ public class SudokuMouseHandler implements MouseListener {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        SudokuTile o = (SudokuTile) e.getSource();
-        o.setDisplayNum(game.getSelectedNum());
+
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-
+        SudokuTile o = (SudokuTile) e.getSource();
+        if (!SudokuGame.complete && !o.numVisible) {
+            o.setDisplayNum(game.getSelectedNum());
+        }
     }
 
     @Override

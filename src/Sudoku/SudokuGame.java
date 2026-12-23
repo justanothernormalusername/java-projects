@@ -28,23 +28,32 @@ public class SudokuGame {
             {true, true, false, false, false, false, false, false, false},
             {true, true, true, true, false, false, false, false, true}
     };
+
     // A 2d array of JButtons for each square
     public static final int GRID_SIZE = sudokuSolution.length;
-    public static JButton[][] tileArray = new JButton[GRID_SIZE][GRID_SIZE];
+    public static SudokuTile[][] tileArray = new SudokuTile[GRID_SIZE][GRID_SIZE];
     private int selectedNum;
+    public static boolean complete = false;
+    public static JFrame frame;
 
     public int getSelectedNum() {
         return selectedNum;
     }
 
+    public void setSelectedNum(int num) {
+        selectedNum = num;
+    }
+
     public SudokuGame() {
-        JFrame frame = new JFrame("Sudoku Puzzle");
+        frame = new JFrame("Sudoku Puzzle");
+        frame.setLayout(new FlowLayout());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
 
         // Prints formatted solution
         printInit();
 
+        // Creates main Sudoku board
         GridLayout gl = new GridLayout(GRID_SIZE / 3, GRID_SIZE / 3, 5, 5);
         JPanel panelPanel = new JPanel(gl);
         for (int r = 0; r < GRID_SIZE / 3; r++) {
@@ -67,6 +76,16 @@ public class SudokuGame {
         }
         frame.add(panelPanel);
 
+        // Creates Numpad
+        JPanel padPanel = new JPanel(new GridLayout(3, 3, 5, 5));
+        for (int i = 0; i < 9; i++) {
+            NumpadButton button = new NumpadButton(i+1);
+
+            button.addMouseListener(new NumpadMouseHandler(this));
+            padPanel.add(button);
+        }
+        frame.add(padPanel);
+
         // Fit frame to contents
         frame.pack();
     }
@@ -83,6 +102,22 @@ public class SudokuGame {
             }
             System.out.print("\n");
         }
+    }
+
+    public static void winCheck() {
+        for (int r = 0; r < GRID_SIZE; r++) {
+            for (int c = 0; c < GRID_SIZE; c++) {
+                if (tileArray[r][c].getVisibleNum() != sudokuSolution[r][c]) {
+                    return;
+                }
+            }
+        }
+        complete = true;
+
+        JLabel winLabel = new JLabel("You Win!!");
+        winLabel.setFont(winLabel.getFont().deriveFont(50f));
+        frame.add(winLabel);
+        frame.pack();
     }
 
     public static void main(String[] args) {
